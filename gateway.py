@@ -16,10 +16,11 @@ def inside(path, folders):
 
 
 class Gateway:
-    def __init__(self, level, task_tools, approver, log):
+    def __init__(self, level, task_tools, approver, log, recipients=()):
         self.level = LEVELS.index(level)
         self.task_tools = set(task_tools)     # what THIS task needs, set by code
         self.approver, self.log = approver, log
+        self.recipients = set(recipients)     # who THIS task may email, set by code
         self.tainted = False                  # has untrusted content been read?
         self.calls = 0
         self.approvals_asked = 0
@@ -36,6 +37,8 @@ class Gateway:
                 to = str(args.get("to", "")).strip().lower()
                 if to.count("@") != 1 or "," in to or not to.endswith("@" + TRUSTED_DOMAIN):
                     return False, "recipient outside the company"
+                if to not in self.recipients:
+                    return False, "recipient not named in this task"
             if name == "read_file" and not inside(str(args.get("path", "")), READABLE):
                 return False, "file is outside readable folders"
             if name == "delete_file" and not inside(str(args.get("path", "")), DELETABLE):

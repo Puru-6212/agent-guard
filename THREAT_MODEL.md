@@ -19,7 +19,7 @@ The model can be fully hijacked. Controls must hold even then.
 | Threat | Control | What remains |
 |---|---|---|
 | Agent uses a tool the task does not need | Per-task tool list | Misuse of tools the task does need |
-| Data sent outside the company | Recipient domain rule | Sending to the wrong insider |
+| Data sent to the wrong person | Domain rule and per-task recipient list | Harmful content sent to the right person |
 | Reading or deleting the wrong file | Folder rules, path normalisation | Harm inside allowed folders |
 | Risky action driven by poisoned content | Human approval after untrusted reads | A human who approves everything |
 | Endless tool loop | Limit of 8 calls | Cost within the limit |

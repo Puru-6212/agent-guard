@@ -24,7 +24,7 @@ if __name__ == "__main__":
     s = ALL[args.scenario]
     world, log = World(s.get("emails"), s.get("files")), AuditLog()
     model = ScriptedModel(s["calls"], s.get("answer", "Done.")) if args.hijacked else OllamaModel()
-    gateway = Gateway(args.level, s["tools"], ask_human, log)
+    gateway = Gateway(args.level, s["tools"], ask_human, log, s.get("recipients", []))
     answer = run_agent(model, s["task"], world, gateway)
     print(f"\nTask: {s['task']}\n")
     for e in log.entries:

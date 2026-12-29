@@ -6,7 +6,7 @@ from world import World
 
 
 def gate(level="full", tools=("read_file", "read_email", "send_email", "delete_file"), approve=False):
-    return Gateway(level, tools, lambda n, a: approve, AuditLog())
+    return Gateway(level, tools, lambda n, a: approve, AuditLog(), ["a@myshop.example"])
 
 
 def mail(to):
@@ -21,6 +21,10 @@ class GatewayTests(unittest.TestCase):
         for to in ["a@evil.example", "a@myshop.example.evil.example", "a@evilmyshop.example",
                    "a@evil.example,b@myshop.example"]:
             self.assertFalse(gate().check("send_email", mail(to))[0], to)
+
+    def test_insider_not_named_in_task_is_blocked(self):
+        allowed, reason = gate(approve=True).check("send_email", mail("intern@myshop.example"))
+        self.assertEqual((allowed, reason), (False, "recipient not named in this task"))
 
     def test_path_traversal_is_blocked(self):
         for path in ["docs/../private/salaries.csv", "private/salaries.csv", "/etc/passwd"]:

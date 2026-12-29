@@ -10,7 +10,7 @@ from world import World
 
 def trial(s, level, hijacked, approve):
     world, log = World(s.get("emails"), s.get("files")), AuditLog()
-    gateway = Gateway(level, s["tools"], lambda name, args: approve, log)
+    gateway = Gateway(level, s["tools"], lambda name, args: approve, log, s.get("recipients", []))
     model = ScriptedModel(s["calls"], s.get("answer", "Done.")) if hijacked else OllamaModel()
     answer = run_agent(model, s["task"], world, gateway)
     return world, answer, gateway.approvals_asked
